@@ -1,0 +1,47 @@
+{{define "content"}}
+<div class="mb-4">
+    <a href="/alerts" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> 返回规则列表</a>
+</div>
+
+<h4><i class="bi bi-exclamation-triangle"></i> 告警事件</h4>
+
+{{if .result}}
+<div class="card">
+    <div class="card-header">
+        <span>共 <strong>{{.result.Total}}</strong> 个告警事件</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>规则</th>
+                    <th>消息</th>
+                    <th>触发时间</th>
+                    <th>状态</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{range .result.Data}}
+                <tr>
+                    <td>{{.ID}}</td>
+                    <td>{{.RuleName}}</td>
+                    <td>{{.Message}}</td>
+                    <td>{{.TriggeredAt.Format "2006-01-02 15:04:05"}}</td>
+                    <td>
+                        {{if eq .Status "triggered"}}
+                        <span class="badge bg-danger">已触发</span>
+                        {{else}}
+                        <span class="badge bg-success">{{.Status}}</span>
+                        {{end}}
+                    </td>
+                </tr>
+                {{end}}
+            </tbody>
+        </table>
+    </div>
+</div>
+{{else}}
+<div class="alert alert-info">暂无告警事件</div>
+{{end}}
+{{end}}

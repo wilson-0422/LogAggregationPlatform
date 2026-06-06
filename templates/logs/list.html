@@ -1,0 +1,97 @@
+{{define "content"}}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3><i class="bi bi-list-ul"></i> 日志列表</h3>
+    <a href="/logs/ingest" class="btn btn-primary"><i class="bi bi-cloud-upload"></i> 接入日志</a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="GET" action="/logs" class="row g-3">
+            <div class="col-md-2">
+                <label class="form-label">日志级别</label>
+                <select name="log_level" class="form-select">
+                    <option value="">全部</option>
+                    <option value="DEBUG" {{if eq .filter.LogLevel "DEBUG"}}selected{{end}}>DEBUG</option>
+                    <option value="INFO" {{if eq .filter.LogLevel "INFO"}}selected{{end}}>INFO</option>
+                    <option value="WARN" {{if eq .filter.LogLevel "WARN"}}selected{{end}}>WARN</option>
+                    <option value="ERROR" {{if eq .filter.LogLevel "ERROR"}}selected{{end}}>ERROR</option>
+                    <option value="FATAL" {{if eq .filter.LogLevel "FATAL"}}selected{{end}}>FATAL</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">日志源ID</label>
+                <input type="number" name="source_id" class="form-control" value="{{.filter.SourceID}}" placeholder="日志源ID">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">关键词</label>
+                <input type="text" name="keyword" class="form-control" value="{{.filter.Keyword}}" placeholder="搜索关键词">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">开始时间</label>
+                <input type="datetime-local" name="start_at" class="form-control" value="{{.filter.StartAt}}">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">结束时间</label>
+                <input type="datetime-local" name="end_at" class="form-control" value="{{.filter.EndAt}}">
+            </div>
+            <div class="col-md-1 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100"><i class="bi bi-search"></i></button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{{if .result}}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span>共 <strong>{{.result.Total}}</strong> 条日志</span>
+        <span>第 {{.result.Page}}/{{.result.TotalPages}} 页</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>时间</th>
+                    <th>级别</th>
+                    <th>来源</th>
+                    <th>消息</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{range .result.Data}}
+                <tr>
+                    <td>{{.ID}}</td>
+                    <td class="text-nowrap">{{.Timestamp.Format "2006-01-02 15:04:05"}}</td>
+                    <td><span class="badge log-level-{{.LogLevel | lower}}">{{.LogLevel}}</span></td>
+                    <td>{{.SourceName}}</td>
+                    <td class="text-truncate" style="max-width:300px;">{{.Message}}</td>
+                    <td><a href="/logs/{{.ID}}" class="btn btn-sm btn-outline-primary">详情</a></td>
+                </tr>
+                {{end}}
+            </tbody>
+        </table>
+    </div>
+    {{if gt .result.TotalPages 1}}
+    <div class="card-footer">
+        <nav>
+            <ul class="pagination justify-content-center mb-0">
+                {{if gt .result.Page 1}}
+                <li class="page-item"><a class="page-link" href="?page={{sub .result.Page 1}}&page_size={{.result.PageSize}}&log_level={{$.filter.LogLevel}}&keyword={{$.filter.Keyword}}">上一页</a></li>
+                {{end}}
+                {{range $i := loop .result.TotalPages}}
+                <li class="page-item {{if eq $i $.result.Page}}active{{end}}">
+                    <a class="page-link" href="?page={{$i}}&page_size={{$.result.PageSize}}&log_level={{$.filter.LogLevel}}&keyword={{$.filter.Keyword}}">{{$i}}</a>
+                </li>
+                {{end}}
+                {{if lt .result.Page .result.TotalPages}}
+                <li class="page-item"><a class="page-link" href="?page={{add .result.Page 1}}&page_size={{.result.PageSize}}&log_level={{$.filter.LogLevel}}&keyword={{$.filter.Keyword}}">下一页</a></li>
+                {{end}}
+            </ul>
+        </nav>
+    </div>
+    {{end}}
+</div>
+{{end}}
+{{end}}

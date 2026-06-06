@@ -1,0 +1,81 @@
+{{define "content"}}
+<div class="text-center py-5">
+    <h1 class="display-4 mb-4">
+        <i class="bi bi-journal-text text-primary"></i> 日志聚合平台
+    </h1>
+    <p class="lead text-muted mb-5">集中化日志采集、存储、搜索、告警与可视化分析平台</p>
+
+    <div class="row g-4 justify-content-center mb-5">
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-cloud-upload display-4 text-primary"></i>
+                    <h5 class="card-title mt-3">日志接入</h5>
+                    <p class="card-text text-muted">支持多源日志实时采集与批量接入</p>
+                    <a href="/logs/ingest" class="btn btn-outline-primary">开始接入</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-search display-4 text-success"></i>
+                    <h5 class="card-title mt-3">全文搜索</h5>
+                    <p class="card-text text-muted">强大的全文检索能力，快速定位问题</p>
+                    <a href="/search" class="btn btn-outline-success">开始搜索</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-bell display-4 text-warning"></i>
+                    <h5 class="card-title mt-3">智能告警</h5>
+                    <p class="card-text text-muted">灵活的告警规则配置，实时通知</p>
+                    <a href="/alerts" class="btn btn-outline-warning">查看告警</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-speedometer2 display-4 text-danger"></i>
+                    <h5 class="card-title mt-3">可视化分析</h5>
+                    <p class="card-text text-muted">丰富的图表展示，洞察数据趋势</p>
+                    <a href="/dashboard" class="btn btn-outline-danger">查看仪表盘</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="card-title mb-0"><i class="bi bi-info-circle"></i> 平台特性</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-start">
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-check2-circle text-success"></i> 多源日志采集与接入</li>
+                                <li class="mb-2"><i class="bi bi-check2-circle text-success"></i> 实时全文检索分析</li>
+                                <li class="mb-2"><i class="bi bi-check2-circle text-success"></i> 灵活的告警规则引擎</li>
+                                <li class="mb-2"><i class="bi bi-check2-circle text-success"></i> 日志保留策略管理</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-check2-circle text-success"></i> 可视化仪表盘</li>
+                                <li class="mb-2"><i class="bi bi-check2-circle text-success"></i> RESTful API 接口</li>
+                                <li class="mb-2"><i class="bi bi-check2-circle text-success"></i> 用户认证与权限管理</li>
+                                <li class="mb-2"><i class="bi bi-check2-circle text-success"></i> SQLite 轻量级部署</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}

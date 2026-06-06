@@ -1,0 +1,50 @@
+{{define "content"}}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3><i class="bi bi-diagram-3"></i> 日志源管理</h3>
+    <a href="/sources/create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> 创建日志源</a>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>名称</th>
+                    <th>类型</th>
+                    <th>端点</th>
+                    <th>描述</th>
+                    <th>状态</th>
+                    <th>日志数</th>
+                    <th>创建时间</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{range .sources}}
+                <tr>
+                    <td>{{.ID}}</td>
+                    <td>{{.Name}}</td>
+                    <td><span class="badge bg-info">{{.SourceType}}</span></td>
+                    <td class="text-truncate" style="max-width:200px;">{{.Endpoint}}</td>
+                    <td class="text-truncate" style="max-width:150px;">{{.Description}}</td>
+                    <td>
+                        {{if eq .Status "active"}}
+                        <span class="badge bg-success">启用</span>
+                        {{else}}
+                        <span class="badge bg-secondary">停用</span>
+                        {{end}}
+                    </td>
+                    <td>{{.LogCount}}</td>
+                    <td class="text-nowrap">{{.CreatedAt.Format "2006-01-02"}}</td>
+                    <td>
+                        <a href="/sources/{{.ID}}/edit" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></a>
+                        <a href="/sources/{{.ID}}/delete" class="btn btn-sm btn-outline-danger" onclick="return confirm('确认删除?')"><i class="bi bi-trash"></i></a>
+                    </td>
+                </tr>
+                {{end}}
+            </tbody>
+        </table>
+    </div>
+</div>
+{{end}}

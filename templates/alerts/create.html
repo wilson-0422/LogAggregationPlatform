@@ -1,0 +1,85 @@
+{{define "content"}}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="mb-4">
+            <a href="/alerts" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> 返回列表</a>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    {{if .edit}}
+                    <i class="bi bi-pencil"></i> 编辑告警规则
+                    {{else}}
+                    <i class="bi bi-plus-lg"></i> 创建告警规则
+                    {{end}}
+                </h5>
+            </div>
+            <div class="card-body">
+                {{if .edit}}
+                <form method="POST" action="/alerts/{{.rule.ID}}/update">
+                {{else}}
+                <form method="POST" action="/alerts/create">
+                {{end}}
+                    <div class="mb-3">
+                        <label class="form-label">规则名称</label>
+                        <input type="text" name="name" class="form-control" value="{{if .rule}}{{.rule.Name}}{{end}}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">描述</label>
+                        <textarea name="description" class="form-control" rows="2">{{if .rule}}{{.rule.Description}}{{end}}</textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">日志级别</label>
+                        <select name="log_level" class="form-select">
+                            <option value="ERROR" {{if and .rule (eq .rule.LogLevel "ERROR")}}selected{{end}}>ERROR</option>
+                            <option value="WARN" {{if and .rule (eq .rule.LogLevel "WARN")}}selected{{end}}>WARN</option>
+                            <option value="INFO" {{if and .rule (eq .rule.LogLevel "INFO")}}selected{{end}}>INFO</option>
+                            <option value="FATAL" {{if and .rule (eq .rule.LogLevel "FATAL")}}selected{{end}}>FATAL</option>
+                            <option value="ALL" {{if and .rule (eq .rule.LogLevel "ALL")}}selected{{end}}>ALL</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">关键词匹配</label>
+                        <input type="text" name="keyword" class="form-control" value="{{if .rule}}{{.rule.Keyword}}{{end}}" placeholder="留空则匹配所有该级别日志">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">日志源</label>
+                        <select name="source_id" class="form-select">
+                            <option value="0">全部来源</option>
+                            {{range .sources}}
+                            <option value="{{.ID}}" {{if and $.rule (eq $.rule.SourceID .ID)}}selected{{end}}>{{.Name}}</option>
+                            {{end}}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">阈值</label>
+                        <input type="number" name="threshold" class="form-control" value="{{if .rule}}{{.rule.Threshold}}{{else}}1{{end}}" min="1">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">时间窗口 (分钟)</label>
+                        <input type="number" name="window_minutes" class="form-control" value="{{if .rule}}{{.rule.WindowMinutes}}{{else}}5{{end}}" min="1">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">通知方式</label>
+                        <select name="notify_method" class="form-select">
+                            <option value="web" {{if and .rule (eq .rule.NotifyMethod "web")}}selected{{end}}>Web控制台</option>
+                            <option value="email" {{if and .rule (eq .rule.NotifyMethod "email")}}selected{{end}}>邮件</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">状态</label>
+                        <select name="status" class="form-select">
+                            <option value="active" {{if and .rule (eq .rule.Status "active")}}selected{{end}}>启用</option>
+                            <option value="inactive" {{if and .rule (eq .rule.Status "inactive")}}selected{{end}}>停用</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        {{if .edit}}保存修改{{else}}创建规则{{end}}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}

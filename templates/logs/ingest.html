@@ -1,0 +1,92 @@
+{{define "content"}}
+<div class="row">
+    <div class="col-lg-6">
+        <h4><i class="bi bi-cloud-upload"></i> 日志接入</h4>
+        <div class="card">
+            <div class="card-body">
+                <form method="POST" action="/logs/ingest">
+                    <div class="mb-3">
+                        <label class="form-label">日志源</label>
+                        <select name="source_id" class="form-select" required>
+                            <option value="">选择日志源</option>
+                            {{range .sources}}
+                            <option value="{{.ID}}">{{.Name}} ({{.SourceType}})</option>
+                            {{end}}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">日志级别</label>
+                        <select name="log_level" class="form-select">
+                            <option value="INFO">INFO</option>
+                            <option value="DEBUG">DEBUG</option>
+                            <option value="WARN">WARN</option>
+                            <option value="ERROR">ERROR</option>
+                            <option value="FATAL">FATAL</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">日志消息</label>
+                        <textarea name="message" class="form-control" rows="4" required placeholder="输入日志内容"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">元数据 (JSON)</label>
+                        <input type="text" name="metadata" class="form-control" placeholder='{"key":"value"}'>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">时间戳</label>
+                        <input type="datetime-local" name="timestamp" class="form-control">
+                    </div>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-send"></i> 提交日志</button>
+                </form>
+            </div>
+        </div>
+
+        {{if .lastEntry}}
+        <div class="card mt-3">
+            <div class="card-header bg-success text-white">
+                <i class="bi bi-check-circle"></i> 上一条接入日志
+            </div>
+            <div class="card-body">
+                <p><strong>ID:</strong> {{.lastEntry.ID}}</p>
+                <p><strong>级别:</strong> <span class="badge log-level-{{.lastEntry.LogLevel | lower}}">{{.lastEntry.LogLevel}}</span></p>
+                <p><strong>消息:</strong> {{.lastEntry.Message}}</p>
+                <p><strong>时间:</strong> {{.lastEntry.Timestamp.Format "2006-01-02 15:04:05"}}</p>
+            </div>
+        </div>
+        {{end}}
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-code-slash"></i> API接入示例</h5>
+            </div>
+            <div class="card-body">
+                <h6>单条接入</h6>
+                <pre class="bg-dark text-light p-3 rounded"><code>curl -X POST http://localhost:8080/api/logs/ingest \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -d '{
+    "source_id": 1,
+    "log_level": "ERROR",
+    "message": "数据库连接失败: timeout",
+    "metadata": "{\"ip\":\"192.168.1.100\"}",
+    "timestamp": "2024-01-01T12:00:00"
+  }'</code></pre>
+
+                <h6>批量接入</h6>
+                <pre class="bg-dark text-light p-3 rounded"><code>curl -X POST http://localhost:8080/api/logs/batch \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -d '{
+    "source_id": 1,
+    "entries": [
+      {"log_level":"INFO","message":"服务启动"},
+      {"log_level":"ERROR","message":"连接超时"}
+    ]
+  }'</code></pre>
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}

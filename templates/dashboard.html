@@ -1,0 +1,128 @@
+{{define "content"}}
+<h3 class="mb-4"><i class="bi bi-speedometer2"></i> 仪表盘</h3>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="card-title">总日志数</h6>
+                        <h2>{{.stats.total_logs}}</h2>
+                    </div>
+                    <i class="bi bi-journal-text display-5"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="card-title">今日日志</h6>
+                        <h2>{{.stats.today_logs}}</h2>
+                    </div>
+                    <i class="bi bi-calendar-check display-5"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="card-title">活跃告警规则</h6>
+                        <h2>{{.activeRules}}</h2>
+                    </div>
+                    <i class="bi bi-bell display-5"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="card-title">总告警规则</h6>
+                        <h2>{{.totalRules}}</h2>
+                    </div>
+                    <i class="bi bi-shield-check display-5"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-pie-chart"></i> 日志级别分布</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="levelChart" height="260"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-graph-up"></i> 24小时趋势</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="trendChart" height="260"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-diagram-3"></i> 日志源分布</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="sourceChart" height="260"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> 最近告警事件</h5>
+            </div>
+            <div class="card-body">
+                {{if .recentEvents}}
+                {{if .recentEvents.Data}}
+                <div class="list-group list-group-flush">
+                    {{range .recentEvents.Data}}
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between">
+                            <strong>{{.RuleName}}</strong>
+                            <small class="text-muted">{{.TriggeredAt.Format "15:04:05"}}</small>
+                        </div>
+                        <small class="text-muted">{{.Message}}</small>
+                    </div>
+                    {{end}}
+                </div>
+                {{else}}
+                <div class="text-center text-muted py-4">暂无告警事件</div>
+                {{end}}
+                {{else}}
+                <div class="text-center text-muted py-4">暂无告警事件</div>
+                {{end}}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+window.levelDist = {{.levelDist}};
+window.hourlyTrend = {{.hourlyTrend}};
+window.sourceDist = {{.sourceDist}};
+</script>
+{{end}}

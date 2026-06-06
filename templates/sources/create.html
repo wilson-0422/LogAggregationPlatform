@@ -1,0 +1,63 @@
+{{define "content"}}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="mb-4">
+            <a href="/sources" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> 返回列表</a>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    {{if .edit}}
+                    <i class="bi bi-pencil"></i> 编辑日志源
+                    {{else}}
+                    <i class="bi bi-plus-lg"></i> 创建日志源
+                    {{end}}
+                </h5>
+            </div>
+            <div class="card-body">
+                {{if .edit}}
+                <form method="POST" action="/sources/{{.source.ID}}/update">
+                {{else}}
+                <form method="POST" action="/sources/create">
+                {{end}}
+                    <div class="mb-3">
+                        <label class="form-label">名称</label>
+                        <input type="text" name="name" class="form-control" value="{{if .source}}{{.source.Name}}{{end}}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">类型</label>
+                        <select name="source_type" class="form-select">
+                            <option value="application" {{if and .source (eq .source.SourceType "application")}}selected{{end}}>应用服务</option>
+                            <option value="gateway" {{if and .source (eq .source.SourceType "gateway")}}selected{{end}}>网关</option>
+                            <option value="database" {{if and .source (eq .source.SourceType "database")}}selected{{end}}>数据库</option>
+                            <option value="middleware" {{if and .source (eq .source.SourceType "middleware")}}selected{{end}}>中间件</option>
+                            <option value="security" {{if and .source (eq .source.SourceType "security")}}selected{{end}}>安全</option>
+                            <option value="scheduler" {{if and .source (eq .source.SourceType "scheduler")}}selected{{end}}>定时任务</option>
+                            <option value="monitoring" {{if and .source (eq .source.SourceType "monitoring")}}selected{{end}}>监控</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">端点</label>
+                        <input type="text" name="endpoint" class="form-control" value="{{if .source}}{{.source.Endpoint}}{{end}}" placeholder="http://host:port/logs">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">描述</label>
+                        <textarea name="description" class="form-control" rows="3">{{if .source}}{{.source.Description}}{{end}}</textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">状态</label>
+                        <select name="status" class="form-select">
+                            <option value="active" {{if and .source (eq .source.Status "active")}}selected{{end}}>启用</option>
+                            <option value="inactive" {{if and .source (eq .source.Status "inactive")}}selected{{end}}>停用</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        {{if .edit}}保存修改{{else}}创建日志源{{end}}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}

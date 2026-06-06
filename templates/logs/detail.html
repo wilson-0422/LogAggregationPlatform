@@ -1,0 +1,28 @@
+{{define "content"}}
+<div class="mb-4">
+    <a href="/logs" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> 返回列表</a>
+</div>
+
+{{if .entry}}
+<div class="card">
+    <div class="card-header">
+        <h5><i class="bi bi-file-text"></i> 日志详情 #{{.entry.ID}}</h5>
+    </div>
+    <div class="card-body">
+        <table class="table table-bordered">
+            <tr><th style="width:150px;">ID</th><td>{{.entry.ID}}</td></tr>
+            <tr><th>时间戳</th><td>{{.entry.Timestamp.Format "2006-01-02 15:04:05"}}</td></tr>
+            <tr><th>接入时间</th><td>{{.entry.IngestedAt.Format "2006-01-02 15:04:05"}}</td></tr>
+            <tr><th>日志级别</th><td><span class="badge log-level-{{.entry.LogLevel | lower}}">{{.entry.LogLevel}}</span></td></tr>
+            <tr><th>日志源</th><td>{{.entry.SourceName}} (ID: {{.entry.SourceID}})</td></tr>
+            <tr><th>消息内容</th><td><pre class="mb-0">{{.entry.Message}}</pre></td></tr>
+            {{if .entry.Metadata}}
+            <tr><th>元数据</th><td><pre class="mb-0">{{.entry.Metadata}}</pre></td></tr>
+            {{end}}
+        </table>
+    </div>
+</div>
+{{else}}
+<div class="alert alert-warning">日志不存在</div>
+{{end}}
+{{end}}

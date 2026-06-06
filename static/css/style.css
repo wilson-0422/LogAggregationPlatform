@@ -1,0 +1,84 @@
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.footer {
+    margin-top: auto;
+}
+
+.log-level-debug {
+    background-color: #6c757d;
+    color: white;
+}
+
+.log-level-info {
+    background-color: #0d6efd;
+    color: white;
+}
+
+.log-level-warn {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.log-level-error {
+    background-color: #dc3545;
+    color: white;
+}
+
+.log-level-fatal {
+    background-color: #212529;
+    color: white;
+}
+
+.navbar-brand {
+    font-weight: 600;
+}
+
+.card {
+    border-radius: 0.5rem;
+}
+
+.card-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+}
+
+.table th {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.text-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.badge {
+    font-weight: 500;
+}
+
+.btn-sm {
+    padding: 0.25rem 0.5rem;
+}
+
+.pagination {
+    margin-bottom: 0;
+}
+
+.alert {
+    border-radius: 0.5rem;
+}
+
+.list-group-item {
+    border-left: none;
+    border-right: none;
+}

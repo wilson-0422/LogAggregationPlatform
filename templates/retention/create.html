@@ -1,0 +1,58 @@
+{{define "content"}}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="mb-4">
+            <a href="/retention" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> 返回列表</a>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    {{if .edit}}
+                    <i class="bi bi-pencil"></i> 编辑保留策略
+                    {{else}}
+                    <i class="bi bi-plus-lg"></i> 创建保留策略
+                    {{end}}
+                </h5>
+            </div>
+            <div class="card-body">
+                {{if .edit}}
+                <form method="POST" action="/retention/{{.policy.ID}}/update">
+                {{else}}
+                <form method="POST" action="/retention/create">
+                {{end}}
+                    <div class="mb-3">
+                        <label class="form-label">策略名称</label>
+                        <input type="text" name="name" class="form-control" value="{{if .policy}}{{.policy.Name}}{{end}}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">日志级别</label>
+                        <select name="log_level" class="form-select">
+                            <option value="ALL" {{if and .policy (eq .policy.LogLevel "ALL")}}selected{{end}}>全部</option>
+                            <option value="DEBUG" {{if and .policy (eq .policy.LogLevel "DEBUG")}}selected{{end}}>DEBUG</option>
+                            <option value="INFO" {{if and .policy (eq .policy.LogLevel "INFO")}}selected{{end}}>INFO</option>
+                            <option value="WARN" {{if and .policy (eq .policy.LogLevel "WARN")}}selected{{end}}>WARN</option>
+                            <option value="ERROR" {{if and .policy (eq .policy.LogLevel "ERROR")}}selected{{end}}>ERROR</option>
+                            <option value="FATAL" {{if and .policy (eq .policy.LogLevel "FATAL")}}selected{{end}}>FATAL</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">保留天数</label>
+                        <input type="number" name="retention_days" class="form-control" value="{{if .policy}}{{.policy.RetentionDays}}{{else}}30{{end}}" min="1" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">状态</label>
+                        <select name="status" class="form-select">
+                            <option value="active" {{if and .policy (eq .policy.Status "active")}}selected{{end}}>启用</option>
+                            <option value="inactive" {{if and .policy (eq .policy.Status "inactive")}}selected{{end}}>停用</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        {{if .edit}}保存修改{{else}}创建策略{{end}}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}

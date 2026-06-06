@@ -1,0 +1,9 @@
+server
+*.db
+*.sqlite
+.env
+.DS_Store
+patch/
+*.log
+uploads/*
+!uploads/.gitkeep
